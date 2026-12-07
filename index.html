@@ -344,6 +344,18 @@ footer .social:not(:has(a:not([hidden]))){display:none}
 .rule dd{margin:0;font-weight:500}
 .need{margin-top:16px;font-size:14px;color:var(--muted)}
 .need b{color:var(--ink);font-weight:600}
+.more{margin-top:28px;background:var(--white);border-radius:var(--radius-l);border:1px solid var(--line);padding:32px}
+.more>h3{font-size:22px}
+.more>p{color:var(--muted);margin-top:10px;max-width:62ch}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.more-grid h4{font-size:16px;font-weight:600;margin:0 0 10px}
+.more-grid .rule{grid-template-columns:62px minmax(0,1fr)}
+.more .tips{margin:22px 0 0;padding-left:20px;color:var(--muted);font-size:15px;display:grid;gap:8px;max-width:72ch}
+.more .tips b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .more-grid{grid-template-columns:minmax(0,1fr)}
+  .more{padding:22px}
+}
 .housechat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:28px;background:var(--white);border-radius:var(--radius-l);border:1px solid var(--line);padding:32px}
 .housechat .chat{gap:8px}
 .housechat .msg b{display:block;font-size:13px;color:var(--tg);font-weight:600}
@@ -549,6 +561,31 @@ footer .social:not(:has(a:not([hidden]))){display:none}
           <p class="need"><b>Потрібно:</b> нічого, крім Світлика. Поріг для Telegram задаєте в панелі.</p>
         </div>
       </article>
+    </div>
+
+
+    <div class="more">
+      <h3>Ще кілька рецептів</h3>
+      <p>Тригером в Apple Дім може бути будь-який із трьох датчиків: «Мережа ззовні» і «Мережа вдома» відчиняються або зачиняються, а «Заряд батареї» піднімається вище чи падає нижче заданого числа люксів (= відсотків).</p>
+      <div class="more-grid">
+        <div>
+          <h4>Сонце підзарядило — бойлер знову можна</h4>
+          <dl class="rule"><dt>Коли</dt><dd>«Заряд батареї» вище 80 лк</dd><dt>Зробити</dt><dd>Увімкнути «Розетка бойлера»</dd></dl>
+        </div>
+        <div>
+          <h4>Нічний тариф</h4>
+          <dl class="rule"><dt>Коли</dt><dd>«Мережа вдома» відкривається, з 23:00 до 07:00</dd><dt>Зробити</dt><dd>Увімкнути «Розетка бойлера»</dd></dl>
+        </div>
+        <div>
+          <h4>Батарея майже порожня</h4>
+          <dl class="rule"><dt>Коли</dt><dd>«Заряд батареї» нижче 15 лк</dd><dt>Зробити</dt><dd>Вимкнути все, крім роутера й холодильника</dd></dl>
+        </div>
+      </div>
+      <ul class="tips">
+        <li><b>Хаб, роутер і розумні розетки</b> мають живитися від інвертора. Інакше під час відключення автоматизації не спрацюють.</li>
+        <li><b>Дві умови разом</b>, наприклад «заряд нижче 30 % і світла немає»: унизу автоматизації натисніть «Перетворити на команду» й додайте «Якщо».</li>
+        <li><b>Вмикати по черзі.</b> У тій самій команді крок «Чекати» між приладами не дасть усьому увімкнутися одночасно, коли повернулося світло.</li>
+      </ul>
     </div>
 
     <div class="housechat">
@@ -816,6 +853,14 @@ footer .social:not(:has(a:not([hidden]))){display:none}
       <details>
         <summary>Хто бачить мої дані?</summary>
         <p>Лише ви і ті, кого ви підписали на бота. Ми дбаємо про вашу приватність, тому всі дані зберігаються тільки на самому Світлику: у нас немає серверів, куди б вони потрапляли, і ми нікому їх не передаємо. Повідомлення доходять до вас через Telegram, як і будь-які інші повідомлення в ньому, а датчики Matter працюють у вашій домашній мережі. Якщо ви підключите СвітлоБот, його сервер отримуватиме лише сигнал «світло є».</p>
+      </details>
+      <details>
+        <summary>Чи спрацюють автоматизації, коли світла немає?</summary>
+        <p>Так, якщо від інвертора живляться Світлик, роутер, хаб розумного дому (HomePod чи Apple TV) і самі розумні розетки. Автоматизації виконує хаб у вашій домашній мережі, тож телефон може бути де завгодно. Після перезавантаження Світлик пам'ятає останній стан датчиків, тому автоматизації не спрацьовують випадково.</p>
+      </details>
+      <details>
+        <summary>Чи можна автоматизацію за потужністю, наприклад «споживання понад 3 кВт»?</summary>
+        <p>Поки ні: Apple Дім не дозволяє будувати автоматизації за потужністю. Для автоматизацій є три датчики: дві мережі й заряд батареї.</p>
       </details>
       <details>
         <summary>Скільки коштує?</summary>
