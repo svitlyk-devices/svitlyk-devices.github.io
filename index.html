@@ -149,7 +149,7 @@ body.is-off .switch .knob{left:4px}
 .home{background:var(--white)}
 .home .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
 .home .head .lead{max-width:46ch}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;max-width:960px}
 .tile{border-radius:22px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;background:#e9ecf1;transition:background .5s,color .5s}
 .tile .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#d4d9e2;transition:background .5s}
 .tile .ico svg{width:22px;height:22px}
@@ -467,7 +467,7 @@ footer .social:not(:has(a:not([hidden]))){display:none}
 <section class="home" id="home" aria-labelledby="home-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="home-title">Три датчики у вашому розумному домі</h2>
+      <h2 id="home-title">Чотири датчики у вашому розумному домі</h2>
       <p class="lead">Світлик працює за Matter, відкритим стандартом розумного дому від Apple, Google, Amazon і Samsung. Додається за QR-кодом і працює локально, без чужих серверів. Нижче — як це виглядає в Apple Дім. Плитки реагують на перемикач угорі.</p>
     </div>
 
@@ -483,6 +483,10 @@ footer .social:not(:has(a:not([hidden]))){display:none}
       <div class="tile active" id="tile-battery">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 6h-1V4h-6v2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Zm0 14H8v-6h8z"/></svg></span>
         <div><b>Заряд батареї</b><small id="tile-battery-state">87 %</small></div>
+      </div>
+      <div class="tile" id="tile-load">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4a9 9 0 0 0-9 9 8.9 8.9 0 0 0 2 5.7l1.5-1.3A7 7 0 1 1 19 13a6.9 6.9 0 0 1-1.5 4.4l1.5 1.3A9 9 0 0 0 12 4Zm4.2 4.4-5 4.1a1.5 1.5 0 1 0 2.1 2.1z"/></svg></span>
+        <div><b>Пік споживання</b><small>Зачинено</small></div>
       </div>
     </div>
 
@@ -566,7 +570,7 @@ footer .social:not(:has(a:not([hidden]))){display:none}
 
     <div class="more">
       <h3>Ще кілька рецептів</h3>
-      <p>Тригером в Apple Дім може бути будь-який із трьох датчиків: «Мережа ззовні» і «Мережа вдома» відчиняються або зачиняються, а «Заряд батареї» піднімається вище чи падає нижче заданого числа люксів (= відсотків).</p>
+      <p>Тригером в Apple Дім може бути будь-який із чотирьох датчиків: «Мережа ззовні», «Мережа вдома» і «Пік споживання» відчиняються або зачиняються, а «Заряд батареї» піднімається вище чи падає нижче заданого числа люксів (= відсотків).</p>
       <div class="more-grid">
         <div>
           <h4>Сонце підзарядило — бойлер знову можна</h4>
@@ -580,7 +584,12 @@ footer .social:not(:has(a:not([hidden]))){display:none}
           <h4>Батарея майже порожня</h4>
           <dl class="rule"><dt>Коли</dt><dd>«Заряд батареї» нижче 15 лк</dd><dt>Зробити</dt><dd>Вимкнути все, крім роутера й холодильника</dd></dl>
         </div>
+        <div>
+          <h4>Чайник, духовка і бойлер разом</h4>
+          <dl class="rule"><dt>Коли</dt><dd>«Пік споживання» відчиняється</dd><dt>Зробити</dt><dd>Вимкнути «Розетка бойлера»</dd></dl>
+        </div>
       </div>
+      <p class="need"><b>«Пік споживання»</b> відчиняється, коли дім бере більше, ніж витримає інвертор (без світла — загалом і на кожній фазі) або вступний автомат (зі світлом — струм кожної фази). Пороги задаєте в панелі Світлика повзунками. Короткий чайник датчик не смикне: він чекає два вимірювання поспіль. Назад бойлер вмикайте не тоді, коли датчик зачинився, а коли повернулося світло чи батарея зарядилася, інакше бойлер вмикатиметься й вимикатиметься по колу.</p>
       <ul class="tips">
         <li><b>Хаб, роутер і розумні розетки</b> мають живитися від інвертора. Інакше під час відключення автоматизації не спрацюють.</li>
         <li><b>Дві умови разом</b>, наприклад «заряд нижче 30 % і світла немає»: унизу автоматизації натисніть «Перетворити на команду» й додайте «Якщо».</li>
@@ -860,7 +869,7 @@ footer .social:not(:has(a:not([hidden]))){display:none}
       </details>
       <details>
         <summary>Чи можна автоматизацію за потужністю, наприклад «споживання понад 3 кВт»?</summary>
-        <p>Поки ні: Apple Дім не дозволяє будувати автоматизації за потужністю. Для автоматизацій є три датчики: дві мережі й заряд батареї.</p>
+        <p>Так, через датчик «Пік споживання». Сам Apple Дім не будує автоматизацій за потужністю, тому Світлик робить це за нього: порівнює споживання з порогом, який ви задали в панелі, і відчиняє датчик, коли поріг перевищено. Без світла поріг — потужність інвертора (Світлик читає її сам, більше не поставите), зі світлом — номінал вашого вступного автомата, по кожній фазі окремо.</p>
       </details>
       <details>
         <summary>Скільки коштує?</summary>
